@@ -12,7 +12,7 @@ class TesteController extends AbstractController
     public function index(): Response
     {
         return $this->render('teste/index.html.twig', [
-            'title' => 'Portal Jurídico Spassus',
+            'title' => 'Portal Jurídico spassu',
             'message' => 'Symfony e Twig funcionando!'
         ]);
     }

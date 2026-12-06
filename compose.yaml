@@ -4,13 +4,13 @@ services:
       context: ./docker/php
       dockerfile: Dockerfile
 
-    image: spassus-php
+    image: spassu-php
 
     ports:
       - "127.0.0.1:8080:80"
 
     volumes:
-      - ./portal-juridico-spassus:/var/www/html
+      - ./portal-juridico-spassu:/var/www/html
   db:
     image: mysql:8.4
 
