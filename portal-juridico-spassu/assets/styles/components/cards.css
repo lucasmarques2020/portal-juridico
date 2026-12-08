@@ -1,0 +1,45 @@
+.card-status {
+    --card-status-icon-bg: var(--bs-tertiary-bg);
+    --card-status-icon-color: var(--bs-primary);
+    box-shadow: var(--pj-shadow-card);
+}
+
+.card-status__icon {
+    width: var(--pj-indicator-icon-size);
+    height: var(--pj-indicator-icon-size);
+    background-color: var(--card-status-icon-bg);
+    color: var(--card-status-icon-color);
+}
+
+.card-status__number {
+    font-family: var(--pj-font-headings);
+    font-size: var(--pj-display-font-size);
+    line-height: var(--pj-display-line-height);
+    font-weight: var(--pj-display-font-weight);
+    color: var(--bs-body-color);
+}
+
+.card-status__label {
+    font-size: var(--pj-small-font-size);
+    line-height: var(--pj-small-line-height);
+}
+
+.card-status--total {
+    --card-status-icon-bg: var(--bs-tertiary-bg);
+    --card-status-icon-color: var(--bs-primary);
+}
+
+.card-status--in-progress {
+    --card-status-icon-bg: var(--pj-situacao-andamento-bg);
+    --card-status-icon-color: var(--pj-situacao-andamento-color);
+}
+
+.card-status--awaiting-action {
+    --card-status-icon-bg: var(--pj-situacao-aguardando-bg);
+    --card-status-icon-color: var(--pj-situacao-aguardando-color);
+}
+
+.card-status--closed {
+    --card-status-icon-bg: var(--pj-situacao-baixado-bg);
+    --card-status-icon-color: var(--pj-situacao-baixado-color);
+}

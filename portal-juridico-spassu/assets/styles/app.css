@@ -1,7 +1,17 @@
 /* Globais */
-@import './fonts.css';
-@import './variables.css';
+@import "./fonts.css";
+@import "./variables.css";
 
 /* Components */
-@import './components/navbar.css';
-@import './components/drawer.css';
+@import "./components/navbar.css";
+@import "./components/drawer.css";
+@import "./components/filter.css";
+@import "./components/cards.css";
+@import "./components/badge.css";
+
+/* Tipografia global */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: var(--pj-font-headings);
+    font-weight: var(--pj-font-weight-semibold);
+}

@@ -62,6 +62,7 @@
     --pj-h1-font-size: 2rem;
     --pj-h1-line-height: 2.5rem;
     --pj-h1-font-weight: var(--pj-font-weight-semibold);
+    --pj-h1-letter-spacing: -0.5px;
 
     /* Tipografia: Título H2 (24px / 32px) */
     --pj-h2-font-size: 1.5rem;
@@ -121,6 +122,12 @@
     --pj-drawer-menu-width: 280px;
     --pj-drawer-details-width: 400px;
 
+    /* Dimensões dos indicadores */
+    --pj-indicator-icon-size: 3rem;
+
+    /* Dimensões do badge */
+    --pj-badge-dot-size: 0.375rem;
+
     /* Background personalizados */
     .bg-navy {
         background-color: var(--pj-navy) !important;
@@ -143,5 +150,17 @@
 
     .text-navy {
         color: var(--pj-navy) !important;
+    }
+
+    .text-caption {
+        font-size: var(--pj-caption-font-size);
+        line-height: var(--pj-caption-line-height);
+        font-weight: var(--pj-caption-font-weight);
+    }
+
+    h1, .h1 {
+        font-size: var(--pj-h1-font-size);
+        line-height: var(--pj-h1-line-height);
+        letter-spacing: var(--pj-h1-letter-spacing);
     }
 }

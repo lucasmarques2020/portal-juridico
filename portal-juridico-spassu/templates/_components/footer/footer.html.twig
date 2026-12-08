@@ -1,6 +1,9 @@
-{% set titlleFooter = "© Portal Jurídico º Dados fictícios para o desafio técnico" %}
-<footer>
-    <span class="">
-        {{ titlleFooter }}
-    </span>
+{% set infoFooter = "© " ~ ("now"|date("Y")) ~ " Portal Jurídico · Dados fictícios para o desafio técnico" %}
+
+<footer class="w-100 border-top py-4">
+    <div class="container">
+        <p class="text-caption text-body-secondary m-0">
+            {{ infoFooter }}
+        </p>
+    </div>
 </footer>

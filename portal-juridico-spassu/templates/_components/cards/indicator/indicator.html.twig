@@ -1,0 +1,15 @@
+<div class="card card-status {{ class|default('') }} rounded-3 h-100 bg-white">
+    <div class="card-body d-flex align-items-center gap-3 p-3">
+        <span class="card-status__icon rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0">
+            <i class="bi {{ icon }}" aria-hidden="true"></i>
+        </span>
+        <div class="d-flex flex-column">
+            <span class="card-status__number">
+                {{ number }}
+            </span>
+            <span class="card-status__label text-body-secondary">
+                {{ status }}
+            </span>
+        </div>
+    </div>
+</div>

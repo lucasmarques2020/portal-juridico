@@ -1,0 +1,21 @@
+{% set title = "Consulta de processos" %}
+{% set description = "Pesquise e acompanhe processos judiciais de forma rápida e segura." %}
+
+<div class="container">
+    <div class="mb-4">
+        <h1 class="mb-1">{{ title }}</h1>
+
+        <p class="text-body-secondary mb-0">
+            {{ description }}
+        </p>
+    </div>
+    {# Continuar o filtro aqui embaixo amanhã/hoje #}
+
+    <div class="row g-4 mb-4">
+        {% for indicator in indicators %}
+            <div class="col-12 col-md-6 col-lg-3">
+                {% include "_components/cards/indicator/indicator.html.twig" with indicator only %}
+            </div>
+        {% endfor %}
+    </div>
+</div>

@@ -1,0 +1,34 @@
+/* Estrutura do badge */
+.badge-status {
+    --badge-status-bg: var(--bs-tertiary-bg);
+    --badge-status-color: var(--bs-body-color);
+
+    background-color: var(--badge-status-bg);
+    color: var(--badge-status-color);
+    font-size: var(--pj-caption-font-size);
+    line-height: var(--pj-caption-line-height);
+    font-weight: var(--pj-caption-font-weight);
+}
+
+/* Indicador de situação */
+.badge-status__dot {
+    width: var(--pj-badge-dot-size);
+    height: var(--pj-badge-dot-size);
+    background-color: currentColor;
+    flex-shrink: 0;
+}
+
+.badge-status--in-progress {
+    --badge-status-bg: var(--pj-situacao-andamento-bg);
+    --badge-status-color: var(--pj-situacao-andamento-color);
+}
+
+.badge-status--awaiting-action {
+    --badge-status-bg: var(--pj-situacao-aguardando-bg);
+    --badge-status-color: var(--pj-situacao-aguardando-color);
+}
+
+.badge-status--closed {
+    --badge-status-bg: var(--pj-situacao-baixado-bg);
+    --badge-status-color: var(--pj-situacao-baixado-color);
+}
