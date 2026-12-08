@@ -6,12 +6,12 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-class TesteController extends AbstractController
+class FavoritosController extends AbstractController
 {
-    #[Route('/teste-twig', name: 'app_teste_twig', methods: ['GET'])]
+    #[Route('/favoritos', name: 'app_favoritos', methods: ['GET'])]
     public function index(): Response
     {
-        return $this->render('teste/index.html.twig', [
+        return $this->render('favoritos/index.html.twig', [
             'title' => 'Portal Jurídico spassu',
             'message' => 'Symfony e Twig funcionando!'
         ]);

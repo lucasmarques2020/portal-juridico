@@ -1,0 +1,147 @@
+:root {
+    /* Cores da identidade visual */
+    --pj-navy: #061A3F;
+    --pj-accent: #0BC0EF;
+    --pj-surface: #FFFFFF;
+    --pj-primary-subtle: #CFF4FC;
+    --pj-favorito-color: #CA6510;
+
+    /* Cor primária */
+    --bs-primary: #29398E;
+    --bs-primary-rgb: 41, 57, 142;
+
+    /* Cores de fundo */
+    --bs-body-bg: #F2F2F2;
+    --bs-body-bg-rgb: 242, 242, 242;
+    --bs-tertiary-bg: #F6F7FA;
+    --bs-tertiary-bg-rgb: 246, 247, 250;
+
+    /* Cores de texto */
+    --bs-body-color: #061A3F;
+    --bs-body-color-rgb: 6, 26, 63;
+    --bs-secondary-color: #5A6480;
+    --bs-secondary-color-rgb: 90, 100, 128;
+    --pj-muted: #8A93AB;
+
+    /* Cores de links */
+    --bs-link-color: #29398E;
+    --bs-link-color-rgb: 41, 57, 142;
+
+    /* Cores de bordas */
+    --bs-border-color: #E1E5EE;
+    --pj-input-border: #C8CEDC;
+
+    /* Situação: Em andamento */
+    --pj-situacao-andamento-bg: #CFF4FC;
+    --pj-situacao-andamento-color: #055160;
+
+    /* Situação: Aguardando ato */
+    --pj-situacao-aguardando-bg: #FFF3CD;
+    --pj-situacao-aguardando-color: #664D03;
+
+    /* Situação: Baixado */
+    --pj-situacao-baixado-bg: #D1E7DD;
+    --pj-situacao-baixado-color: #0F5132;
+
+    /* Estado de erro */
+    --bs-danger-bg-subtle: #F8D7DA;
+    --pj-danger-text: #842029;
+
+    /* Famílias de fontes */
+    --pj-font-headings: 'Outfit', sans-serif;
+    --bs-font-sans-serif: 'Inter', sans-serif;
+    --bs-body-font-family: var(--bs-font-sans-serif);
+
+    /* Pesos das fontes */
+    --pj-font-weight-regular: 400;
+    --pj-font-weight-medium: 500;
+    --pj-font-weight-semibold: 600;
+    --pj-font-weight-bold: 700;
+
+    /* Tipografia: Título H1 (32px / 40px) */
+    --pj-h1-font-size: 2rem;
+    --pj-h1-line-height: 2.5rem;
+    --pj-h1-font-weight: var(--pj-font-weight-semibold);
+
+    /* Tipografia: Título H2 (24px / 32px) */
+    --pj-h2-font-size: 1.5rem;
+    --pj-h2-line-height: 2rem;
+    --pj-h2-font-weight: var(--pj-font-weight-semibold);
+
+    /* Tipografia: Título H3 (18px / 24px) */
+    --pj-h3-font-size: 1.125rem;
+    --pj-h3-line-height: 1.5rem;
+    --pj-h3-font-weight: var(--pj-font-weight-semibold);
+
+    /* Tipografia: Indicadores (28px / 32px) */
+    --pj-display-font-size: 1.75rem;
+    --pj-display-line-height: 2rem;
+    --pj-display-font-weight: var(--pj-font-weight-bold);
+
+    /* Tipografia: Corpo do texto (16px / 24px) */
+    --bs-body-font-size: 1rem;
+    --bs-body-line-height: 1.5;
+    --bs-body-font-weight: var(--pj-font-weight-regular);
+
+    /* Tipografia: Textos pequenos (14px / 20px) */
+    --pj-small-font-size: 0.875rem;
+    --pj-small-line-height: 1.25rem;
+
+    /* Tipografia: Legendas (12px / 16px) */
+    --pj-caption-font-size: 0.75rem;
+    --pj-caption-line-height: 1rem;
+    --pj-caption-font-weight: var(--pj-font-weight-medium);
+
+    /* Tipografia: Alinhamento dos números dos processos */
+    --pj-process-number-variant: tabular-nums;
+
+    /* Arredondamento de bordas */
+    --bs-border-radius-sm: 0.375rem;
+    --bs-border-radius: 0.625rem;
+    --bs-border-radius-lg: 1rem;
+    --bs-border-radius-pill: 999px;
+
+    /* Sombras */
+    --pj-shadow-card: 0 2px 8px rgba(6, 26, 63, 0.08);
+    --pj-shadow-overlay: 0 8px 24px rgba(6, 26, 63, 0.16);
+
+    /* Indicador visual de foco */
+    --bs-focus-ring-width: 2px;
+    --bs-focus-ring-color: var(--pj-accent);
+
+    /* Dimensões dos componentes */
+    --pj-navbar-height: 4.5rem;
+    --pj-avatar-size: 2.25rem;
+    --pj-notification-dot-size: 0.5rem;
+
+    /* Dimensões dos ícones */
+    --pj-icon-size: 1.25rem;
+
+    /* Dimensões dos drawers */
+    --pj-drawer-menu-width: 280px;
+    --pj-drawer-details-width: 400px;
+
+    /* Background personalizados */
+    .bg-navy {
+        background-color: var(--pj-navy) !important;
+    }
+
+    /* Ícones */
+    .bi {
+        font-size: var(--pj-icon-size);
+        line-height: 1;
+    }
+
+    /* Utilitários de cores */
+    .bg-primary-subtle {
+        background-color: var(--pj-primary-subtle) !important;
+    }
+
+    .bg-accent {
+        background-color: var(--pj-accent) !important;
+    }
+
+    .text-navy {
+        color: var(--pj-navy) !important;
+    }
+}

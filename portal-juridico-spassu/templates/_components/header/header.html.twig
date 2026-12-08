@@ -1,0 +1,116 @@
+{% set imgSrc = asset("svg/icon-logo.svg") %}
+{% set titlePortal = "Portal Jurídico" %}
+{% set currentRoute = app.request.attributes.get('_route') %}
+{% set linksMenus = [
+    {
+        title: "Processos",
+        route: "app_processos",
+        icon: "bi-folder2"
+    },
+    {
+        title: "Favoritos",
+        route: "app_favoritos",
+        icon: "bi-star"
+    }
+] %}
+
+<nav
+    class="navbar navbar-expand-lg bg-navy"
+    data-bs-theme="dark"
+    aria-label="Navegação principal"
+>
+    <div class="container flex-nowrap gap-2 gap-lg-4">
+        <button
+            type="button"
+            class="btn text-white p-2 d-lg-none"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#mobileMenu"
+            aria-controls="mobileMenu"
+            aria-label="Abrir menu"
+        >
+            <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <a
+            class="navbar-brand d-flex align-items-center gap-2 me-0"
+            href="{{ path('app_processos') }}"
+        >
+            <img src="{{ imgSrc }}" alt="" width="30" height="24">
+            {{ titlePortal }}
+        </a>
+
+        <ul class="navbar-nav d-none d-lg-flex align-items-center gap-2">
+            {% for linksMenu in linksMenus %}
+                {% set isActive = currentRoute == linksMenu.route %}
+                <li class="nav-item">
+                    <a
+                        class="nav-link d-flex align-items-center gap-2 px-3 py-2 rounded-2 {{ isActive ? 'active bg-primary text-white' : '' }}"
+                        href="{{ path(linksMenu.route) }}"
+                        {% if isActive %}aria-current="page"{% endif %}
+                    >
+                        <i class="bi {{ linksMenu.icon }}" aria-hidden="true"></i>
+                        {{ linksMenu.title }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+
+        <div class="d-flex align-items-center gap-2 gap-lg-4 ms-auto">
+            <button
+                type="button"
+                class="btn text-white p-2"
+                aria-label="Notificações não lidas"
+            >
+                <span class="position-relative d-inline-flex">
+                    <i class="bi bi-bell" aria-hidden="true"></i>
+
+                    <span
+                        class="notification-dot position-absolute top-0 end-0 bg-accent rounded-circle"
+                        aria-hidden="true"
+                    ></span>
+                </span>
+            </button>
+
+            {% include "_components/header/profile.html.twig" with {
+                name: "André Recker",
+                initials: "AR"
+            } only %}
+
+        </div>
+
+    </div>
+</nav>
+
+{% embed '_components/drawer/drawer.html.twig' with {
+    id: 'mobileMenu',
+    title: titlePortal,
+    placement: 'start',
+    className: 'drawer-menu',
+    imgSrc: imgSrc,
+    linksMenus: linksMenus,
+    currentRoute: currentRoute
+} only %}
+    {% block drawer_title %}
+        <span class="d-flex align-items-center gap-2">
+            <img src="{{ imgSrc }}" alt="" width="24" height="24">
+            {{ title }}
+        </span>
+    {% endblock %}
+    {% block drawer_content %}
+        <ul class="nav flex-column gap-2">
+            {% for linksMenu in linksMenus %}
+                {% set isActive = currentRoute == linksMenu.route %}
+                <li class="nav-item">
+                    <a
+                        class="nav-link d-flex align-items-center gap-2 rounded-2 text-navy {{ isActive ? 'active bg-primary-subtle' : '' }}"
+                        href="{{ path(linksMenu.route) }}"
+                        {% if isActive %}aria-current="page"{% endif %}
+                    >
+                        <i class="bi {{ linksMenu.icon }}" aria-hidden="true"></i>
+                        {{ linksMenu.title }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endblock %}
+{% endembed %}

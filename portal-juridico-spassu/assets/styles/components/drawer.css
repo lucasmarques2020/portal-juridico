@@ -1,0 +1,13 @@
+.offcanvas {
+    --bs-offcanvas-bg: var(--pj-surface);
+    --bs-offcanvas-color: var(--bs-body-color);
+    box-shadow: var(--pj-shadow-overlay);
+}
+
+.drawer-menu {
+    --bs-offcanvas-width: var(--pj-drawer-menu-width);
+}
+
+.drawer-details {
+    --bs-offcanvas-width: var(--pj-drawer-details-width);
+}

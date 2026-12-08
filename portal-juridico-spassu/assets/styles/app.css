@@ -1,7 +1,7 @@
-body {
-    background-color: #f1f5f9;
-}
+/* Globais */
+@import './fonts.css';
+@import './variables.css';
 
-h1 {
-    color: #2563eb;
-}
+/* Components */
+@import './components/navbar.css';
+@import './components/drawer.css';

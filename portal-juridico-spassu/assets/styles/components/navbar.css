@@ -1,0 +1,21 @@
+.navbar {
+    min-height: var(--pj-navbar-height);
+}
+
+.navbar-brand {
+    font-family: var(--pj-font-headings);
+    font-weight: var(--pj-font-weight-semibold);
+}
+
+.navbar .avatar {
+    cursor: pointer;
+    width: var(--pj-avatar-size);
+    height: var(--pj-avatar-size);
+    flex-shrink: 0;
+}
+
+.navbar .notification-dot {
+    width: var(--pj-notification-dot-size);
+    height: var(--pj-notification-dot-size);
+    transform: translate(25%, -25%);
+}
