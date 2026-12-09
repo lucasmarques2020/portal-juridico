@@ -1,7 +1,13 @@
 import { Controller } from '@hotwired/stimulus';
 
 export default class extends Controller {
-    static targets = ["form", "indicators", "results", "loading"];
+    static targets = [
+        'form',
+        'indicators',
+        'results',
+        'loading',
+        'error'
+    ];
 
     async search(event) {
         event?.preventDefault();
@@ -15,6 +21,7 @@ export default class extends Controller {
 
         const request = new AbortController();
         this.request = request;
+        this.setError(false);
         this.setLoading(true);
 
         try {
@@ -47,15 +54,16 @@ export default class extends Controller {
             this.indicatorsTarget.innerHTML = indicators.innerHTML;
             this.resultsTarget.innerHTML = results.innerHTML;
 
-        } catch (error) {
-            if (request.signal.aborted) return;
+            } catch (error) {
+                if (request.signal.aborted) return;
+                this.setError(true);
+                console.error(error);
 
-            console.error(error);
-        } finally {
-            if (this.request === request && !request.signal.aborted) {
-                this.setLoading(false);
+            } finally {
+                if (this.request === request && !request.signal.aborted) {
+                    this.setLoading(false);
+                }
             }
-        }
     }
 
     clear(event) {
@@ -76,8 +84,29 @@ export default class extends Controller {
 
     setLoading(isLoading) {
         this.loadingTarget.hidden = !isLoading;
-        this.resultsTarget.hidden = isLoading;
-        this.resultsTarget.setAttribute('aria-busy', String(isLoading));
+
+        this.resultsTarget.hidden =
+            isLoading || !this.errorTarget.hidden;
+
+        this.resultsTarget.setAttribute(
+            'aria-busy',
+            String(isLoading)
+        );
+    }
+
+    setError(isError) {
+        this.errorTarget.hidden = !isError;
+        this.indicatorsTarget.hidden = isError;
+    }
+
+    retry(event) {
+        if (!event.target.closest('#btn-retry-processes')) {
+            return;
+        }
+
+        event.preventDefault();
+
+        this.search();
     }
 
     disconnect() {

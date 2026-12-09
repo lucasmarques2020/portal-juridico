@@ -82,6 +82,25 @@
                     description: "Aguarde enquanto realizamos a consulta."
                 } only %}
             </div>
+            <div
+                data-process-filters-target="error"
+                data-action="click->process-filters#retry"
+                role="alert"
+                hidden
+            >
+                {% include "_components/state/state.html.twig" with {
+                    type: "error",
+                    icon: "bi-exclamation-circle",
+                    title: "Não foi possível carregar os processos",
+                    description: "Ocorreu um erro durante a consulta. Tente novamente.",
+                    button: {
+                        id: "btn-retry-processes",
+                        class: "btn btn-primary",
+                        icon: "bi-arrow-clockwise",
+                        text: "Tentar novamente"
+                    }
+                } only %}
+            </div>
             <div data-process-filters-target="results">
                 {% include "_components/result/result.html.twig" with resultConfig only %}
             </div>

@@ -1,7 +1,7 @@
 {% set statuses = {
-    'in-progress': 'Em andamento',
-    'awaiting-action': 'Aguardando ato',
-    'closed': 'Baixado'
+    "in-progress": "Em andamento",
+    "awaiting-action": "Aguardando ato",
+    "closed": "Baixado"
 } %}
 
 <div class="drawer-process">
@@ -41,8 +41,8 @@
             Situação
         </dt>
         <dd>
-            {% include '_components/badge/badge.html.twig' with {
-                class: 'badge-status--' ~ processo.situacao,
+            {% include "_components/badge/badge.html.twig" with {
+                class: "badge-status--" ~ processo.situacao,
                 status: statuses[processo.situacao]|default('Não informado')
             } only %}
         </dd>
