@@ -12,6 +12,7 @@
 @import "./components/form/form.css";
 @import "./components/form/input.css";
 @import "./components/form/select.css";
+@import "./components/state.css";
 
 /* Tipografia global */
 h1, h2, h3, h4, h5, h6,

@@ -1,0 +1,49 @@
+{% set classComplement = "rounded-3 d-flex flex-column align-items-center justify-content-center text-center gap-3 py-5 px-3" %}
+
+<div class="state state--{{ type }} {{ class|default('') }} {{ classComplement }}">
+    {% if type == 'loading' %}
+        <span class="spinner-border text-primary" aria-hidden="true"></span>
+    {% elseif icon|default('') %}
+        <span class="state__icon rounded-circle d-inline-flex align-items-center justify-content-center">
+            <i class="bi {{ icon }}" aria-hidden="true"></i>
+        </span>
+    {% endif %}
+
+    <h2 class="state__title m-0">
+        {{ title }}
+    </h2>
+
+    <p class="state__description m-0">
+        {{ description }}
+    </p>
+
+    {% if button is defined and button %}
+        {% set buttonClass = "btn btn-action d-inline-flex align-items-center gap-2 " ~ (button.class|default("btn-outline-primary")) %}
+
+        {% if button.href|default('') %}
+            <a
+                href="{{ button.href }}"
+                id="{{ button.id }}"
+                class="{{ buttonClass }}"
+            >
+                {% if button.icon|default('') %}
+                    <i class="bi {{ button.icon }}" aria-hidden="true"></i>
+                {% endif %}
+
+                {{ button.text }}
+            </a>
+        {% else %}
+            <button
+                type="button"
+                id="{{ button.id }}"
+                class="{{ buttonClass }}"
+            >
+                {% if button.icon|default('') %}
+                    <i class="bi {{ button.icon }}" aria-hidden="true"></i>
+                {% endif %}
+
+                {{ button.text }}
+            </button>
+        {% endif %}
+    {% endif %}
+</div>

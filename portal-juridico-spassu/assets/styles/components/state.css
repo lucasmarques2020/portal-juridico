@@ -1,0 +1,57 @@
+/* Estrutura dos estados */
+.state {
+    --state-bg: var(--pj-surface);
+    --state-icon-bg: var(--bs-tertiary-bg);
+    --state-icon-color: var(--bs-secondary-color);
+    --state-title-color: var(--bs-body-color);
+    --state-description-color: var(--bs-secondary-color);
+    background-color: var(--state-bg);
+}
+
+.state__icon {
+    width: var(--pj-state-icon-size);
+    height: var(--pj-state-icon-size);
+    background-color: var(--state-icon-bg);
+    color: var(--state-icon-color);
+}
+
+.state__icon .bi {
+    font-size: var(--pj-state-icon-font-size);
+}
+
+.state__title {
+    font-family: var(--pj-font-headings);
+    font-size: var(--pj-h3-font-size);
+    line-height: var(--pj-h3-line-height);
+    font-weight: var(--pj-font-weight-semibold);
+    color: var(--state-title-color);
+}
+
+.state__description {
+    color: var(--state-description-color);
+}
+
+.state--loading .spinner-border {
+    --bs-spinner-width: var(--pj-state-spinner-size);
+    --bs-spinner-height: var(--pj-state-spinner-size);
+    border-color: var(--bs-border-color);
+    border-right-color: var(--bs-primary);
+}
+
+.state--empty {
+    --state-icon-bg: var(--bs-tertiary-bg);
+    --state-icon-color: var(--bs-secondary-color);
+}
+
+.state--error {
+    --state-bg: var(--bs-danger-bg-subtle);
+    --state-icon-bg: var(--pj-surface);
+    --state-icon-color: var(--pj-danger-text);
+    --state-title-color: var(--pj-danger-text);
+    --state-description-color: var(--pj-danger-text);
+}
+
+.state--empty-favorites {
+    --state-icon-bg: var(--pj-situacao-aguardando-bg);
+    --state-icon-color: var(--pj-favorito-color);
+}

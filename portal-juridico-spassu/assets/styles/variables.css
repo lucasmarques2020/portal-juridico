@@ -134,6 +134,11 @@
     --pj-field-icon-padding: 2.5rem;
     --pj-disabled-opacity: 0.5;
 
+    /* Dimensões dos estados */
+    --pj-state-icon-size: 3.5rem;
+    --pj-state-icon-font-size: 1.75rem;
+    --pj-state-spinner-size: 2.5rem;
+
     /* Background personalizados */
     .bg-navy {
         background-color: var(--pj-navy) !important;
