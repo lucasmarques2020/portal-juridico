@@ -1,0 +1,36 @@
+.table {
+    --bs-table-bg: var(--pj-surface);
+    --bs-table-color: var(--bs-body-color);
+    --bs-table-border-color: var(--bs-border-color);
+    --bs-table-hover-bg: var(--bs-tertiary-bg);
+    font-size: var(--pj-small-font-size);
+    line-height: var(--pj-small-line-height);
+}
+
+.table thead th {
+    background-color: var(--bs-tertiary-bg);
+    color: var(--bs-secondary-color);
+    font-size: var(--pj-caption-font-size);
+    line-height: var(--pj-caption-line-height);
+    font-weight: var(--pj-font-weight-medium);
+    padding: 0.75rem 1rem;
+}
+
+.table tbody td {
+    padding: 1rem;
+}
+
+.process-number {
+    --bs-btn-color: var(--bs-primary);
+    --bs-btn-hover-color: var(--pj-navy);
+    font-size: inherit;
+    font-weight: var(--pj-font-weight-medium);
+    font-variant-numeric: var(--pj-process-number-variant);
+    text-decoration: none;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.process-number:hover {
+    text-decoration: underline;
+}

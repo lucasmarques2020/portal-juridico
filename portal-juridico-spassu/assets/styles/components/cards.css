@@ -43,3 +43,16 @@
     --card-status-icon-bg: var(--pj-situacao-baixado-bg);
     --card-status-icon-color: var(--pj-situacao-baixado-color);
 }
+
+.card-process {
+    --bs-card-bg: var(--pj-surface);
+    --bs-card-border-color: var(--bs-border-color);
+
+    box-shadow: var(--pj-shadow-card);
+    font-size: var(--pj-small-font-size);
+    line-height: var(--pj-small-line-height);
+}
+
+.card-process .process-number {
+    font-size: var(--bs-body-font-size);
+}

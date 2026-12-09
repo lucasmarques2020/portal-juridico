@@ -47,3 +47,13 @@
     outline: 1px solid var(--bs-primary);
     box-shadow: 0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color);
 }
+
+.btn-favorite {
+    --bs-btn-color: var(--pj-muted);
+    --bs-btn-hover-color: var(--pj-favorito-color);
+    --bs-btn-active-color: var(--pj-favorito-color);
+}
+
+.btn-favorite.is-favorite {
+    --bs-btn-color: var(--pj-favorito-color);
+}

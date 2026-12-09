@@ -1,0 +1,22 @@
+<table
+    id="{{ id }}"
+    class="table align-middle mb-0 {{ class|default('') }}"
+>
+    <thead>
+        <tr>
+            {% for column in columns %}
+                <th scope="col" class="{{ column.class|default('') }}">
+                    {{ column.label }}
+                </th>
+            {% endfor %}
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for row in rows %}
+            {% include rowTemplate with {
+                row: row
+            } only %}
+        {% endfor %}
+    </tbody>
+</table>

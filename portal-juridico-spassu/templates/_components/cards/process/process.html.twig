@@ -1,0 +1,56 @@
+<article class="card card-process rounded-3" data-process-id="{{ row.id }}">
+    <div class="card-body d-flex flex-column gap-2 p-3">
+        <div class="d-flex align-items-center justify-content-between gap-2">
+            <button
+                type="button"
+                class="btn btn-link process-number p-0"
+                data-process-id="{{ row.id }}"
+            >
+                {{ row.number }}
+            </button>
+            <button
+                type="button"
+                class="btn btn-favorite p-2 {{ row.favorite ? 'is-favorite' : '' }}"
+                data-process-id="{{ row.id }}"
+                aria-label="Favoritar processo {{ row.number }}"
+                aria-pressed="{{ row.favorite ? 'true' : 'false' }}"
+            >
+                <i class="bi {{ row.favorite ? 'bi-star-fill' : 'bi-star' }}" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="d-flex align-items-start gap-2">
+            <i class="bi bi-people text-body-secondary" aria-hidden="true"></i>
+            <span>{{ row.parties }}</span>
+        </div>
+        <div class="d-flex align-items-start gap-2">
+            <i class="bi bi-file-earmark-text text-body-secondary" aria-hidden="true"></i>
+            <span>{{ row.class }}</span>
+        </div>
+        <div>
+            {% include "_components/badge/badge.html.twig" with {
+                class: row.status.class,
+                status: row.status.label
+            } only %}
+        </div>
+        <div class="d-flex align-items-start gap-2">
+            <i class="bi bi-calendar3 text-body-secondary" aria-hidden="true"></i>
+            <div class="d-flex flex-column">
+                <span class="fw-semibold">
+                    {{ row.lastMovement.title }}
+                </span>
+
+                <span class="text-caption text-body-secondary">
+                    {{ row.lastMovement.date }}
+                </span>
+            </div>
+        </div>
+        <button
+            type="button"
+            class="btn btn-action btn-outline-primary w-100 d-flex align-items-center justify-content-center gap-2"
+            data-process-id="{{ row.id }}"
+        >
+            <i class="bi bi-eye" aria-hidden="true"></i>
+            Ver detalhes
+        </button>
+    </div>
+</article>

@@ -1,5 +1,34 @@
 {% extends '_layouts/default.html.twig' %}
 
+{% set tableConfig = {
+    id: 'table-processes',
+    class: 'table-hover',
+    columns: [
+        {
+            label: 'Processo'
+        },
+        {
+            label: 'Partes'
+        },
+        {
+            label: 'Classe',
+            class: 'd-none d-lg-table-cell'
+        },
+        {
+            label: 'Situação'
+        },
+        {
+            label: 'Última movimentação',
+            class: 'd-none d-lg-table-cell'
+        },
+        {
+            label: 'Ações'
+        }
+    ],
+    rows: processes,
+    rowTemplate: '_components/table/row.html.twig'
+} %}
+
 {% set formConfig = {
     id: 'filter-processes',
     class: 'filter-processes card rounded-3 p-4 mb-4',
@@ -15,15 +44,23 @@
     showClear: true
 } %}
 
+{% set resultConfig = {
+    id: 'result-processes',
+    class: 'mb-4',
+    title: 'Resultados',
+    total: processes|length,
+    tableConfig: tableConfig
+} %}
+
 {% block body %}
+    {% include '_components/filter/filter.html.twig' with {
+        title: title,
+        description: description,
+        formConfig: formConfig,
+        indicators: indicators
+    } only %}
 
-{% include '_components/filter/filter.html.twig' with {
-    title: title,
-    description: description,
-    formConfig: formConfig,
-    indicators: indicators
-} only %}
-
-{# Adicionar aqui o grid #}
-
+    <div class="container">
+        {% include '_components/result/result.html.twig' with resultConfig only %}
+    </div>
 {% endblock %}
