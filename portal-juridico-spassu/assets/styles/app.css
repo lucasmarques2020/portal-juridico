@@ -5,9 +5,13 @@
 /* Components */
 @import "./components/navbar.css";
 @import "./components/drawer.css";
-@import "./components/filter.css";
 @import "./components/cards.css";
 @import "./components/badge.css";
+@import "./components/filter.css";
+@import "./components/button.css";
+@import "./components/form/form.css";
+@import "./components/form/input.css";
+@import "./components/form/select.css";
 
 /* Tipografia global */
 h1, h2, h3, h4, h5, h6,

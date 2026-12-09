@@ -1,0 +1,14 @@
+.form-control-icon {
+    left: var(--pj-field-icon-offset);
+    color: var(--pj-muted);
+    pointer-events: none;
+}
+
+.form-control-with-icon {
+    padding-left: var(--pj-field-icon-padding);
+}
+
+.form-control::placeholder {
+    color: var(--pj-muted);
+    opacity: 1;
+}

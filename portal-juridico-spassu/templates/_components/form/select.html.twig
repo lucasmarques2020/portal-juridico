@@ -1,0 +1,19 @@
+<div>
+    <label for="{{ fieldId }}" class="form-label mb-1">
+        {{ field.label }}
+    </label>
+    <select
+        id="{{ fieldId }}"
+        name="{{ field.name }}"
+        class="form-select"
+    >
+        {% for option in field.options %}
+            <option
+                value="{{ option.value }}"
+                {% if option.value == (field.value ?? '') %}selected{% endif %}
+            >
+                {{ option.label }}
+            </option>
+        {% endfor %}
+    </select>
+</div>

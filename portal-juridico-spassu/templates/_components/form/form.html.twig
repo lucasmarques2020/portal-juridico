@@ -1,0 +1,43 @@
+<form
+    id="{{ id }}"
+    class="{{ class|default('') }}"
+    action="{{ action }}"
+    method="{{ method|default('GET') }}"
+    data-test-id="form-test-{{ id }}"
+>
+    <div class="row g-3 align-items-end">
+        {% for field in fields %}
+            {% set template = field.type == "select" ? "select" : "input" %}
+            <div class="{{ field.columnClass|default("col-12 col-md") }}">
+
+                {% include "_components/form/" ~ template ~ ".html.twig" with {
+                    field: field,
+                    fieldId: id ~ "-" ~ field.name
+                } only %}
+
+            </div>
+        {% endfor %}
+
+        <div class="col-12 col-lg-auto d-flex align-items-center justify-content-end flex-wrap gap-3">
+            <button
+                type="submit"
+                id="{{ button.id }}"
+                class="btn btn-action d-inline-flex align-items-center justify-content-center gap-2 {{ button.class|default('btn-primary') }}"
+            >
+                {% if button.icon|default('') %}
+                    <i class="bi {{ button.icon }}" aria-hidden="true"></i>
+                {% endif %}
+
+                {{ button.text }}
+            </button>
+            {% if showClear ?? true %}
+                <button
+                    type="reset"
+                    class="btn btn-action btn-link px-1"
+                >
+                    Limpar filtros
+                </button>
+            {% endif %}
+        </div>
+    </div>
+</form>

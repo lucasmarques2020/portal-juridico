@@ -1,0 +1,22 @@
+<div>
+    <label for="{{ fieldId }}" class="form-label mb-1">
+        {{ field.label }}
+    </label>
+
+    <div class="position-relative">
+        {% if field.icon|default('') %}
+            <i
+                class="bi {{ field.icon }} form-control-icon position-absolute top-50 translate-middle-y"
+                aria-hidden="true"
+            ></i>
+        {% endif %}
+        <input
+            type="{{ field.type }}"
+            id="{{ fieldId }}"
+            name="{{ field.name }}"
+            class="form-control {{ field.icon|default('') ? 'form-control-with-icon' : '' }}"
+            placeholder="{{ field.placeholder|default('') }}"
+            value="{{ field.value ?? '' }}"
+        >
+    </div>
+</div>

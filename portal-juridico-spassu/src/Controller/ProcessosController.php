@@ -39,9 +39,54 @@ class ProcessosController extends AbstractController
             ]
         ];
 
+        $fields = [
+            [
+                'name' => 'process_number',
+                'label' => 'Número do processo',
+                'icon' => 'bi-search',
+                'type' => 'text',
+                'placeholder' => 'Digite o número do processo',
+                'value' => ''
+            ],
+            [
+                'name' => 'party',
+                'label' => 'Parte',
+                'icon' => 'bi-person',
+                'type' => 'text',
+                'placeholder' => 'Nome da parte',
+                'value' => ''
+            ],
+            [
+                'name' => 'status',
+                'label' => 'Situação',
+                'type' => 'select',
+                'value' => '',
+                'options' => [
+                    [
+                        'value' => '',
+                        'label' => 'Todas'
+                    ],
+                    [
+                        'value' => 'in-progress',
+                        'label' => 'Em andamento'
+                    ],
+                    [
+                        'value' => 'awaiting-action',
+                        'label' => 'Aguardando ato'
+                    ],
+                    [
+                        'value' => 'closed',
+                        'label' => 'Baixado'
+                    ]
+                ]
+            ]
+        ];
+
         return $this->render('processos/index.html.twig', [
             'title' => 'Consulta de processos',
-            'indicators' => $indicators
+            'description' => 'Pesquise e acompanhe processos judiciais de forma rápida e segura.',
+            'indicators' => $indicators,
+            'fields' => $fields
         ]);
     }
 }

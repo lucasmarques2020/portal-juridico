@@ -1,0 +1,4 @@
+.filter-processes {
+    background-color: var(--pj-surface);
+    box-shadow: var(--pj-shadow-card);
+}

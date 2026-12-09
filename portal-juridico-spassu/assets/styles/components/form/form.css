@@ -1,0 +1,26 @@
+.form-label {
+    font-size: var(--pj-small-font-size);
+    line-height: var(--pj-small-line-height);
+    font-weight: var(--pj-font-weight-semibold);
+    color: var(--bs-body-color);
+}
+
+.form-control, .form-select {
+    min-height: var(--pj-control-height);
+    border-color: var(--pj-input-border);
+    border-radius: var(--bs-border-radius);
+    background-color: var(--pj-surface);
+    font-size: var(--bs-body-font-size);
+    line-height: var(--bs-body-line-height);
+    color: var(--bs-body-color);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 var(--bs-focus-ring-width)
+        var(--bs-focus-ring-color);
+}
+
+.form-control:disabled, .form-select:disabled {
+    opacity: var(--pj-disabled-opacity);
+}
