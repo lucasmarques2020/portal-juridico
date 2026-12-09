@@ -11,8 +11,12 @@ services:
 
     volumes:
       - ./portal-juridico-spassu:/var/www/html
+
   db:
     image: mysql:8.4
+
+    ports:
+      - "127.0.0.1:3307:3306"
 
     environment:
       MYSQL_DATABASE: ${MYSQL_DATABASE}
@@ -22,5 +26,6 @@ services:
 
     volumes:
       - mysql_data:/var/lib/mysql
+
 volumes:
   mysql_data:

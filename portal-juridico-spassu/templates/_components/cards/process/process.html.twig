@@ -5,6 +5,11 @@
                 type="button"
                 class="btn btn-link process-number p-0"
                 data-process-id="{{ row.id }}"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#processDetails"
+                aria-controls="processDetails"
+                data-action="click->process-details#open"
+                data-process-details-url-param="{{ path('app_processos_details', {id: row.id}) }}"
             >
                 {{ row.number }}
             </button>
@@ -48,6 +53,12 @@
             type="button"
             class="btn btn-action btn-outline-primary w-100 d-flex align-items-center justify-content-center gap-2"
             data-process-id="{{ row.id }}"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#processDetails"
+            aria-controls="processDetails"
+            aria-label="Ver detalhes do processo {{ row.number }}"
+            data-action="click->process-details#open"
+            data-process-details-url-param="{{ path('app_processos_details', {id: row.id}) }}"
         >
             <i class="bi bi-eye" aria-hidden="true"></i>
             Ver detalhes

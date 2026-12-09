@@ -9,7 +9,12 @@
 
     {% include '_components/form/form.html.twig' with formConfig only %}
 
-    <div class="row g-4 mb-4">
+        <div
+            class="row g-4 mb-4"
+            {% for attribute, value in indicatorAttributes|default({}) %}
+                {{ attribute }}="{{ value }}"
+            {% endfor %}
+        >
         {% for indicator in indicators %}
             <div class="col-12 col-md-6 col-lg-3">
                 {% include '_components/cards/indicator/indicator.html.twig' with indicator only %}

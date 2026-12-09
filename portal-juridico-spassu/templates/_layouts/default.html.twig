@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -29,9 +29,10 @@
             <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
         {% endif %}
     </head>
-    <body>
+    <body class="d-flex flex-column min-vh-100">
+        <a href="#main-content" class="visually-hidden-focusable bg-white text-navy p-3">Pular para o conteúdo principal</a>
         {% include "/_components/header/header.html.twig" %}
-        <main id="main-content" class="flex-grow-1">
+        <main id="main-content" class="flex-grow-1 py-4" tabindex="-1">
             {% block body %}{% endblock %}
         </main>
         {% include "/_components/footer/footer.html.twig" %}

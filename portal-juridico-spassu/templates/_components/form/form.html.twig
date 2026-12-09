@@ -4,6 +4,9 @@
     action="{{ action }}"
     method="{{ method|default('GET') }}"
     data-test-id="form-test-{{ id }}"
+    {% for attribute, value in attributes|default({}) %}
+        {{ attribute }}="{{ value }}"
+    {% endfor %}
 >
     <div class="row g-3 align-items-end">
         {% for field in fields %}

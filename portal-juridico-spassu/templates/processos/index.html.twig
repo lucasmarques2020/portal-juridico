@@ -1,66 +1,101 @@
-{% extends '_layouts/default.html.twig' %}
+{% extends "_layouts/default.html.twig" %}
 
 {% set tableConfig = {
-    id: 'table-processes',
-    class: 'table-hover',
+    id: "table-processes",
+    class: "table-hover",
     columns: [
         {
-            label: 'Processo'
+            label: "Processo"
         },
         {
-            label: 'Partes'
+            label: "Partes"
         },
         {
-            label: 'Classe',
-            class: 'd-none d-lg-table-cell'
+            label: "Classe",
+            class: "d-none d-lg-table-cell"
         },
         {
-            label: 'Situação'
+            label: "Situação"
         },
         {
-            label: 'Última movimentação',
-            class: 'd-none d-lg-table-cell'
+            label: "Última movimentação",
+            class: "d-none d-lg-table-cell"
         },
         {
-            label: 'Ações'
+            label: "Ações"
         }
     ],
     rows: processes,
-    rowTemplate: '_components/table/row.html.twig'
+    rowTemplate: "_components/table/row.html.twig"
 } %}
 
 {% set formConfig = {
-    id: 'filter-processes',
-    class: 'filter-processes card rounded-3 p-4 mb-4',
-    action: path('app_processos'),
-    method: 'GET',
+    id: "filter-processes",
+    class: "filter-processes card rounded-3 p-4 mb-4",
+    action: path("app_processos"),
+    method: "GET",
     fields: fields,
+    attributes: {
+        "data-process-filters-target": "form",
+        "data-action": "submit->process-filters#search reset->process-filters#clear"
+    },
     button: {
-        id: 'btn-filter-processes',
-        class: 'btn-primary',
-        icon: 'bi-search',
-        text: 'Buscar'
+        id: "btn-filter-processes",
+        class: "btn-primary",
+        icon: "bi-search",
+        text: "Buscar"
     },
     showClear: true
 } %}
 
 {% set resultConfig = {
-    id: 'result-processes',
-    class: 'mb-4',
-    title: 'Resultados',
+    id: "result-processes",
+    class: "mb-4",
+    title: "Resultados",
     total: processes|length,
-    tableConfig: tableConfig
+    tableConfig: tableConfig,
+    emptyState: {
+        type: "empty",
+        icon: "bi-search",
+        title: "Nenhum processo encontrado",
+        description: "Tente ajustar os filtros para encontrar o processo desejado."
+    }
 } %}
 
 {% block body %}
-    {% include '_components/filter/filter.html.twig' with {
-        title: title,
-        description: description,
-        formConfig: formConfig,
-        indicators: indicators
-    } only %}
+    <div data-controller="process-filters">
+        {% include "_components/filter/filter.html.twig" with {
+            title: title,
+            description: description,
+            formConfig: formConfig,
+            indicators: indicators,
+            indicatorAttributes: {
+                "data-process-filters-target": "indicators"
+            }
+        } only %}
 
-    <div class="container">
-        {% include '_components/result/result.html.twig' with resultConfig only %}
+        <div class="container" data-controller="process-details">
+            <div data-process-filters-target="loading" hidden role="status">
+                {% include "_components/state/state.html.twig" with {
+                    type: "loading",
+                    title: "Carregando processos...",
+                    description: "Aguarde enquanto realizamos a consulta."
+                } only %}
+            </div>
+            <div data-process-filters-target="results">
+                {% include "_components/result/result.html.twig" with resultConfig only %}
+            </div>
+
+            {% embed "_components/drawer/drawer.html.twig" with {
+                id: "processDetails",
+                title: "Detalhes do processo",
+                placement: "end",
+                className: "drawer-details"
+            } only %}
+                {% block drawer_content %}
+                    <div data-process-details-target="content"></div>
+                {% endblock %}
+            {% endembed %}
+        </div>
     </div>
 {% endblock %}

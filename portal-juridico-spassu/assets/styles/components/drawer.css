@@ -11,3 +11,124 @@
 .drawer-details {
     --bs-offcanvas-width: var(--pj-drawer-details-width);
 }
+
+/* Drawer de processo - detalhes */
+.drawer-details {
+    --bs-offcanvas-width: 460px;
+}
+
+.drawer-details .offcanvas-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--bs-border-color);
+}
+
+.drawer-details .offcanvas-body {
+    padding: 1.5rem;
+}
+
+.drawer-process {
+    font-size: var(--pj-small-font-size);
+    line-height: var(--pj-small-line-height);
+}
+
+.drawer-process__number {
+    font-size: var(--pj-h3-font-size);
+    line-height: var(--pj-h3-line-height);
+    font-variant-numeric: var(--pj-process-number-variant);
+    overflow-wrap: anywhere;
+}
+
+.drawer-process__title {
+    font-size: var(--pj-h3-font-size);
+    line-height: var(--pj-h3-line-height);
+}
+
+.drawer-process__info {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    column-gap: 1rem;
+    row-gap: .75rem;
+    align-items: start;
+}
+
+.drawer-process__info dt {
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    color: var(--bs-secondary-color);
+    font-weight: var(--pj-font-weight-medium);
+}
+
+.drawer-process__info dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.drawer-process__movement {
+    position: relative;
+    padding-left: 1.5rem;
+    padding-bottom: 1.25rem;
+}
+
+.drawer-process__movement:last-child {
+    padding-bottom: 0;
+}
+
+.drawer-process__movement:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: .875rem;
+    bottom: 0;
+    left: 6px;
+    width: 2px;
+    background-color: var(--bs-border-color);
+}
+
+.drawer-process__marker {
+    position: absolute;
+    top: .25rem;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--pj-input-border);
+    border-radius: 50%;
+    background-color: var(--pj-surface);
+}
+
+.drawer-process__movement:first-child .drawer-process__marker {
+    background-color: var(--pj-accent);
+    border: 3px solid var(--pj-navy);
+}
+
+@media (max-width: 767.98px) {
+    .drawer-details {
+        --bs-offcanvas-width: 100%;
+    }
+
+    .drawer-details .offcanvas-header,
+    .drawer-details .offcanvas-body {
+        padding: 1.25rem;
+    }
+
+    .drawer-details .offcanvas-header {
+        justify-content: flex-start;
+        gap: 1rem;
+    }
+
+    .drawer-details .offcanvas-header .btn-close {
+        order: -1;
+        margin: 0;
+        padding: 0;
+        background-image: none;
+        opacity: 1;
+        color: var(--pj-navy);
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
+    .drawer-details .offcanvas-header .btn-close::before {
+        content: "←";
+        font-size: 1.5rem;
+        line-height: 1.5rem;
+    }
+}

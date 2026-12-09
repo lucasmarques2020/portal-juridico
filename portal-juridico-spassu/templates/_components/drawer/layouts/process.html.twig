@@ -1,0 +1,91 @@
+{% set statuses = {
+    'in-progress': 'Em andamento',
+    'awaiting-action': 'Aguardando ato',
+    'closed': 'Baixado'
+} %}
+
+<div class="drawer-process">
+    <div class="d-flex align-items-center justify-content-between gap-2 mb-4">
+        <h3 class="drawer-process__number mb-0">
+            {{ processo.numeroProcesso }}
+        </h3>
+        <button
+            type="button"
+            class="btn btn-favorite p-2"
+            data-process-id="{{ processo.id }}"
+            aria-label="Favoritar processo {{ processo.numeroProcesso }}"
+            aria-pressed="false"
+        >
+            <i class="bi bi-star" aria-hidden="true"></i>
+        </button>
+    </div>
+    <dl class="drawer-process__info mb-0">
+        <dt>
+            <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+            Classe
+        </dt>
+        <dd>
+            {{ processo.classe }}
+        </dd>
+        <dt>
+            <i class="bi bi-people" aria-hidden="true"></i>
+            Partes
+        </dt>
+        <dd>
+            {% for parte in processo.partes %}
+                {{ parte.nome }}{% if not loop.last %} × {% endif %}
+            {% endfor %}
+        </dd>
+        <dt>
+            <i class="bi bi-clock" aria-hidden="true"></i>
+            Situação
+        </dt>
+        <dd>
+            {% include '_components/badge/badge.html.twig' with {
+                class: 'badge-status--' ~ processo.situacao,
+                status: statuses[processo.situacao]|default('Não informado')
+            } only %}
+        </dd>
+        <dt>
+            <i class="bi bi-calendar3" aria-hidden="true"></i>
+            Distribuição
+        </dt>
+        <dd>
+            {{ processo.dataDistribuicao|date('d/m/Y') }}
+        </dd>
+    </dl>
+    <hr class="my-4">
+    <section class="drawer-process__movements">
+        <h3 class="drawer-process__title mb-4">
+            Movimentações
+        </h3>
+        <ol class="drawer-process__timeline list-unstyled mb-0">
+            {% for movimentacao in movimentacoes %}
+                <li class="drawer-process__movement">
+                    <span
+                        class="drawer-process__marker"
+                        aria-hidden="true"
+                    ></span>
+                    <div class="d-flex flex-column">
+                        <span class="fw-semibold">
+                            {{ movimentacao.titulo }}
+                        </span>
+                        <time
+                            class="text-caption text-body-secondary"
+                            datetime="{{ movimentacao.dataMovimentacao|date('Y-m-d\\TH:i:s') }}"
+                        >
+                            {{ movimentacao.dataMovimentacao|date('d/m/Y H:i') }}
+                        </time>
+                        <p class="text-body-secondary mb-0">
+                            {{ movimentacao.descricao }}
+                        </p>
+                    </div>
+                </li>
+            {% else %}
+                <li class="text-body-secondary">
+                    Nenhuma movimentação encontrada.
+                </li>
+            {% endfor %}
+        </ol>
+    </section>
+</div>

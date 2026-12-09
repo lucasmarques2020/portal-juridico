@@ -1,11 +1,19 @@
-<div class="d-none d-md-block">
-    {% include "_components/table/table.html.twig" with tableConfig only %}
-</div>
+{% if tableConfig.rows is empty and emptyState is defined %}
+    {% include "_components/state/state.html.twig" with emptyState only %}
+{% else %}
+    {# Desktop e tablet #}
+    <div class="d-none d-md-block">
+        {% include "_components/table/table.html.twig" with tableConfig only %}
+    </div>
 
-<ul class="d-md-none list-unstyled d-flex flex-column gap-3 mb-0">
-    {% for row in tableConfig.rows %}
-        <li>
-            {% include "_components/cards/process/process.html.twig" with { row: row } only %}
-        </li>
-    {% endfor %}
-</ul>
+    {# Mobile #}
+    <ul class="d-md-none list-unstyled d-flex flex-column gap-3 mb-0">
+        {% for row in tableConfig.rows %}
+            <li>
+                {% include "_components/cards/process/process.html.twig" with {
+                    row: row
+                } only %}
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}
