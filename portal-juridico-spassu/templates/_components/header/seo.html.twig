@@ -1,0 +1,38 @@
+{% set siteName = 'Portal Jurídico' %}
+{% set pageTitle = title is defined and title ? title ~ ' | ' ~ siteName : siteName %}
+{% set pageDescription = description|default('Portal demonstrativo para consulta e acompanhamento de processos judiciais.') %}
+{% set pageRobots = robots|default('noindex, follow') %}
+
+{# Metadados principais #}
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ pageDescription }}">
+<meta name="robots" content="{{ pageRobots }}">
+
+{# URL canônica #}
+{% if canonical|default('') %}
+    <link rel="canonical" href="{{ canonical }}">
+{% endif %}
+
+{# Open Graph #}
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="{{ siteName }}">
+<meta property="og:title" content="{{ pageTitle }}">
+<meta property="og:description" content="{{ pageDescription }}">
+
+{% if canonical|default('') %}
+    <meta property="og:url" content="{{ canonical }}">
+{% endif %}
+
+{% if image|default('') %}
+    <meta property="og:image" content="{{ image }}">
+{% endif %}
+
+{# Twitter Card #}
+<meta name="twitter:card" content="{{ image|default('') ? 'summary_large_image' : 'summary' }}">
+<meta name="twitter:title" content="{{ pageTitle }}">
+<meta name="twitter:description" content="{{ pageDescription }}">
+
+{% if image|default('') %}
+    <meta name="twitter:image" content="{{ image }}">
+{% endif %}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        {# SEO e metadados #}
+        {% block seo %}
+            {% include '_components/header/seo.html.twig' with {
+                title: title|default(''),
+                description: description|default(''),
+                robots: robots|default('noindex, follow'),
+                canonical: canonical|default(''),
+                image: image|default('')
+            } only %}
+        {% endblock %}
+        <link rel="icon" type="image/svg+xml" href="{{ asset('svg/icon-logo.svg') }}">
+        {% block stylesheets %}{% endblock %}
+
+        {% block javascripts %}
+            {% block importmap %}
+                {{ importmap('app') }}
+            {% endblock %}
+        {% endblock %}
+
+        {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
+        {% if frankenphp_hot_reload %}
+            <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
+            <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
+            <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
+        {% endif %}
+    </head>
+    <body>
+        {% include "/_components/header/header.html.twig" %}
+        <main id="main-content" class="flex-grow-1">
+            {% block body %}{% endblock %}
+        </main>
+        {% include "/_components/footer/footer.html.twig" %}
+    </body>
+</html>
