@@ -1,22 +1,64 @@
-<table
-    id="{{ id }}"
-    class="table align-middle mb-0 {{ class|default('') }}"
->
-    <thead>
-        <tr>
-            {% for column in columns %}
-                <th scope="col" class="{{ column.class|default('') }}">
-                    {{ column.label }}
-                </th>
-            {% endfor %}
-        </tr>
-    </thead>
+<div class="table-wrapper">
+    {% if header is defined %}
+        <div class="table-header">
+            <div class="table-header__info">
+                <h2 class="table-header__title">
+                    {{ header.title }}
+                </h2>
+                <span class="table-header__total">
+                    {{ rows|length }}
+                    {{ rows|length == 1 ? 'processo' : 'processos' }}
+                </span>
+            </div>
 
-    <tbody>
-        {% for row in rows %}
-            {% include rowTemplate with {
-                row: row
-            } only %}
-        {% endfor %}
-    </tbody>
-</table>
+            {% if header.sort is defined %}
+                <div class="table-header__sort">
+                    <label for="{{ id }}-sort">
+                        {{ header.sort.label }}
+                    </label>
+                    <select
+                        id="{{ id }}-sort"
+                        name="{{ header.sort.name }}"
+                        class="form-select"
+                        form="{{ header.sort.form }}"
+                        data-action="{{ header.sort.action }}"
+                    >
+                        {% for option in header.sort.options %}
+                            <option
+                                value="{{ option.value }}"
+                                {% if option.value == header.sort.value %}
+                                    selected
+                                {% endif %}
+                            >
+                                {{ option.label }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    <table
+        id="{{ id }}"
+        class="table align-middle mb-0 {{ class|default('') }}"
+    >
+        <thead>
+            <tr>
+                {% for column in columns %}
+                    <th scope="col" class="{{ column.class|default('') }}">
+                        {{ column.label }}
+                    </th>
+                {% endfor %}
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for row in rows %}
+                {% include rowTemplate with {
+                    row: row
+                } only %}
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

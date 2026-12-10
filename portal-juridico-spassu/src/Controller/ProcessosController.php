@@ -19,6 +19,18 @@ class ProcessosController extends AbstractController
         $number = trim($request->query->getString('process_number'));
         $party = trim($request->query->getString('party'));
         $status = trim($request->query->getString('status'));
+        $sort = trim($request->query->getString('sort'));
+
+        $allowedSorts = [
+            '',
+            'movement_asc',
+            'number_asc',
+            'number_desc'
+        ];
+
+        if (!in_array($sort, $allowedSorts, true)) {
+            $sort = '';
+        }
 
         $processos = $processoRepository->search(
             $number,
@@ -152,19 +164,47 @@ class ProcessosController extends AbstractController
                     'label' => $situacaoLabel
                 ],
                 'lastMovement' => [
-                    'title' => $ultimaMovimentacao?->getTitulo() ?? 'Sem movimentações',
-                    'date' => $ultimaMovimentacao?->getDataMovimentacao()?->format('d/m/Y H:i') ?? ''
+                    'title' => $ultimaMovimentacao?->getTitulo()
+                        ?? 'Sem movimentações',
+                    'date' => $ultimaMovimentacao?->getDataMovimentacao()?->format('d/m/Y H:i')
+                        ?? '',
+                    'timestamp' => $ultimaMovimentacao?->getDataMovimentacao()?->getTimestamp()
                 ],
                 'favorite' => false
             ];
         }
+
+        usort($processes, function ($a, $b) use ($sort) {
+            return match ($sort) {
+                'number_asc' => strcmp(
+                    $a['number'],
+                    $b['number']
+                ),
+
+                'number_desc' => strcmp(
+                    $b['number'],
+                    $a['number']
+                ),
+
+                'movement_asc' =>
+                    ($a['lastMovement']['timestamp'] ?? PHP_INT_MAX)
+                    <=>
+                    ($b['lastMovement']['timestamp'] ?? PHP_INT_MAX),
+
+                default =>
+                    ($b['lastMovement']['timestamp'] ?? PHP_INT_MIN)
+                    <=>
+                    ($a['lastMovement']['timestamp'] ?? PHP_INT_MIN)
+            };
+        });
 
         return $this->render('processos/index.html.twig', [
             'title' => 'Consulta de processos',
             'description' => 'Pesquise e acompanhe processos judiciais de forma rápida e segura.',
             'indicators' => $indicators,
             'fields' => $fields,
-            'processes' => $processes
+            'processes' => $processes,
+            'sort' => $sort
         ]);
     }
 

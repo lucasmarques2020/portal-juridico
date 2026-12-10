@@ -1,10 +1,69 @@
+.table-wrapper {
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius-lg);
+    background-color: var(--pj-surface);
+    overflow: hidden;
+}
+
+.table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem;
+    background-color: var(--pj-surface);
+}
+
+.table-header__info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.table-header__title {
+    margin: 0;
+    color: var(--bs-body-color);
+    font-size: var(--pj-small-font-size);
+    font-weight: 600;
+}
+
+.table-header__total {
+    color: var(--bs-secondary-color);
+    font-size: var(--pj-caption-font-size);
+}
+
+.table-header__sort {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.table-header__sort label {
+    color: var(--bs-secondary-color);
+    font-size: var(--pj-caption-font-size);
+    white-space: nowrap;
+}
+
+.table-header__sort .form-select {
+    width: auto;
+    font-size: var(--pj-small-font-size);
+}
+
 .table {
     --bs-table-bg: var(--pj-surface);
     --bs-table-color: var(--bs-body-color);
     --bs-table-border-color: var(--bs-border-color);
     --bs-table-hover-bg: var(--bs-tertiary-bg);
+    --pj-table-padding-x: 1rem;
+    --pj-table-padding-y: 1rem;
     font-size: var(--pj-small-font-size);
     line-height: var(--pj-small-line-height);
+}
+
+.table > :not(caption) > * > * {
+    padding: var(--pj-table-padding-y) var(--pj-table-padding-x);
 }
 
 .table thead th {
@@ -13,22 +72,22 @@
     font-size: var(--pj-caption-font-size);
     line-height: var(--pj-caption-line-height);
     font-weight: var(--pj-font-weight-medium);
-    padding: 0.75rem 1rem;
 }
 
-.table tbody td {
-    padding: 1rem;
+.table-wrapper .table > tbody > tr:last-child > * {
+    border-bottom: 0;
 }
 
 .process-number {
     --bs-btn-color: var(--bs-primary);
     --bs-btn-hover-color: var(--pj-navy);
+
     font-size: inherit;
     font-weight: var(--pj-font-weight-medium);
     font-variant-numeric: var(--pj-process-number-variant);
     text-decoration: none;
     text-align: left;
-    overflow-wrap: anywhere;
+    white-space: nowrap;
 }
 
 .process-number:hover {

@@ -69,7 +69,7 @@ export default class extends Controller {
     clear(event) {
         event.preventDefault();
 
-        const fields = ["process_number", "party", "status"];
+        const fields = ["process_number", "party", "status", "sort"];
 
         fields.forEach(name => {
             const field = this.formTarget.elements.namedItem(name);

@@ -3,6 +3,34 @@
 {% set tableConfig = {
     id: "table-processes",
     class: "table-hover",
+    header: {
+        title: "Resultados",
+        sort: {
+            label: "Ordenar por",
+            name: "sort",
+            form: "filter-processes",
+            action: "change->process-filters#search",
+            value: sort|default(''),
+            options: [
+                {
+                    value: "",
+                    label: "Última movimentação"
+                },
+                {
+                    value: "movement_asc",
+                    label: "Movimentação mais antiga"
+                },
+                {
+                    value: "number_asc",
+                    label: "Número crescente"
+                },
+                {
+                    value: "number_desc",
+                    label: "Número decrescente"
+                }
+            ]
+        }
+    },
     columns: [
         {
             label: "Processo"
